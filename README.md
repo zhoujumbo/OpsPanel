@@ -1,103 +1,242 @@
-<p align="center"><a href="https://1panel.pro"><img src="https://resource.1panel.pro/img/1panel-logo.png" alt="1Panel" width="300" /></a></p>
-<p align="center">
-  Loved by a global community of <strong>2.5M+</strong> self-hosters.
-</p>
+# OpsPanel 2.6.1
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/2462" target="_blank"><img src="https://trendshift.io/api/badge/repositories/2462" alt="1Panel-dev%2F1Panel | Trendshift" style="width: 240px; height: auto;" /></a>
-</p>
+OpsPanel 是基于 [1Panel](https://github.com/1Panel-dev/1Panel) v2 架构的 Linux 服务器运维管理面板。本仓库是二次开发基线：Web UI、控制面 Core、节点面 Agent 三进程协作，覆盖主机、容器、网站、数据库、应用商店、备份、终端与 AI 运维。
 
-<p align="center">
-  <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://shields.io/github/license/1Panel-dev/1Panel?color=%231890FF" alt="License: GPL v3"></a>
-  <a href="https://discord.gg/bUpUqWqdRr"><img src="https://img.shields.io/discord/1318846410149335080?logo=discord&labelColor=%20%235462eb&logoColor=%20%23f5f5f5&color=%20%235462eb" alt="Discord"></a>
-  <a href="https://github.com/1Panel-dev/1Panel/releases"><img src="https://img.shields.io/github/v/release/1Panel-dev/1Panel" alt="GitHub release"></a>
-  <a href="https://github.com/1Panel-dev/1Panel"><img src="https://img.shields.io/github/stars/1Panel-dev/1Panel?color=%231890FF&style=flat-square" alt="Stars"></a>
-</p>
+源码、二进制名、Go module 与运行目录仍沿用 1Panel 命名（`1panel-core`、`1panel-agent`、`/opt/1panel`）。许可证为 [GPL-3.0](LICENSE)。
 
-<p align="center">
-  <a href="/README.md"><img alt="English" src="https://img.shields.io/badge/English-d9d9d9"></a>
-  <a href="/docs/README.zh-Hans.md"><img alt="中文(简体)" src="https://img.shields.io/badge/中文(简体)-d9d9d9"></a>
-  <a href="/docs/README.ja.md"><img alt="日本語" src="https://img.shields.io/badge/日本語-d9d9d9"></a>
-  <a href="/docs/README.pt-br.md"><img alt="Português (Brasil)" src="https://img.shields.io/badge/Português (Brasil)-d9d9d9"></a>
-  <a href="/docs/README.ar.md"><img alt="العربية" src="https://img.shields.io/badge/العربية-d9d9d9"></a>
-  <a href="/docs/README.de.md"><img alt="Deutsch" src="https://img.shields.io/badge/Deutsch-d9d9d9"></a>
-  <a href="/docs/README.es-es.md"><img alt="Español" src="https://img.shields.io/badge/Español-d9d9d9"></a>
-  <a href="/docs/README.fr.md"><img alt="français" src="https://img.shields.io/badge/français-d9d9d9"></a>
-  <a href="/docs/README.ko.md"><img alt="한국어" src="https://img.shields.io/badge/한국어-d9d9d9"></a>
-  <a href="/docs/README.id.md"><img alt="Bahasa Indonesia" src="https://img.shields.io/badge/Bahasa Indonesia-d9d9d9"></a>
-  <a href="/docs/README.zh-Hant.md"><img alt="中文(繁體)" src="https://img.shields.io/badge/中文(繁體)-d9d9d9"></a>
-  <a href="/docs/README.tr.md"><img alt="Türkçe" src="https://img.shields.io/badge/Türkçe-d9d9d9"></a>
-  <a href="/docs/README.ru.md"><img alt="Русский" src="https://img.shields.io/badge/Русский-d9d9d9"></a>
-  <a href="/docs/README.ms.md"><img alt="Bahasa Melayu" src="https://img.shields.io/badge/Bahasa Melayu-d9d9d9"></a>
-  <a href="/docs/README.fa.md"><img alt="Persian" src="https://img.shields.io/badge/%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-d9d9d9"></a>
-  <a href="/docs/README.lo.md"><img alt="ພາສາລາວ" src="https://img.shields.io/badge/%E0%BA%9E%E0%BA%B2%E0%BA%AA%E0%BA%B2%E0%BA%A5%E0%BA%B2%E0%BA%A7-d9d9d9"></a>
-</p>
+快速熟悉架构与模块逻辑，见 [docs/architecture.md](docs/architecture.md)。二次开发硬约束见 [AGENTS.md](AGENTS.md)。
 
----
+## 仓库结构
 
-## What is 1Panel?
-
-1Panel is a modern, open-source Linux server management panel and a lightweight AI management platform. Through an intuitive web interface, it provides users with comprehensive, one-stop server management capabilities:
-- **AI Management**: Offers a unified management platform from bare metal to agents (Metal-to-Agent). It integrates an AI gateway, and Skills Hub, while supporting centralized management of agents and models.
-- **Efficient Visual Operations**: Easily manage Linux servers through a web-based GUI, streamlining tasks such as host monitoring, file management, database management, and container management.
-- **Rapid Website Deployment**: Deeply integrates with popular website builders like WordPress and Halo. It enables one-click domain binding and SSL certificate configuration, significantly lowering the barrier to website creation.
-- **Curated App Store**: Features a built-in store of high-quality open-source applications, providing one-click installation and upgrade services to effortlessly extend server capabilities.
-- **Enterprise-Grade Security**: Deploys applications based on container technology to effectively minimize vulnerability exposure. It also provides security features such as WAF and log auditing to ensure comprehensive server protection.
-- **One-Click Data Backup**: Supports one-click backup and restoration, and integrates with various cloud storage solutions to ensure data security and prevent loss.
-
-## Why 1Panel?
-
-| | 1Panel | cPanel / Plesk | aaPanel | Webmin |
-|--|--------|----------------|---------|--------|
-| Free & open source | ✅ | ❌ | Partial | ✅ |
-| AI management | ✅ | ❌ | ❌ | ❌ |
-| One-click app marketplace | ✅ 165+ apps | ❌ | ✅ | ❌ |
-| Modern UI (post-2020) | ✅ | ❌ | Partial | ❌ |
-| Docker / container management | ✅ | ❌ | ❌ | ❌ |
-| Active development | ✅ | ✅ | ✅ | Slow |
-
-## Quick Start
-
-Prepare your Linux server and run the following script:
-
-```bash
-bash -c "$(curl -sSL https://resource.1panel.pro/v2/quick_start.sh)"
+```text
+OpsPanel-2.6.1/
+├── frontend/          Vue 3 + Vite 控制台，构建产物嵌入 Core
+├── core/              控制面：静态资源、认证、RBAC、设置、把业务 API 反代到 Agent
+├── agent/             节点面：Docker / 网站 / 数据库 / 文件 / AI / 监控等实际运维能力
+├── docs/              架构说明、ADR、中英文文案指南、历史 README
+├── scripts/           运维诊断脚本
+├── deploy/            本地源码打包、离线/在线安装与升级脚本、官方部署资料
+├── Makefile           前端构建 + 交叉编译 Core/Agent + 打包
+├── CONTRIBUTING.md
+├── SECURITY.md
+└── LICENSE
 ```
 
-After installation, open `http://<your-server-ip>:<port>/<security-path>` in your browser.  
-Run `1pctl user-info` via SSH if you need to retrieve your access credentials.
+| 目录 | 职责 | 模块文档 |
+|------|------|----------|
+| `frontend/` | 浏览器控制台，只通过 `/api/v2` 访问后端 | [frontend/README.md](frontend/README.md) |
+| `core/` | HTTP 入口、会话/API Key、面板级配置、Agent 代理 | [core/README.md](core/README.md) |
+| `agent/` | 本机（及集群从节点）运维执行 | [agent/README.md](agent/README.md) |
+| `core/app/` | Core 领域分层 | [core/app/README.md](core/app/README.md) |
+| `agent/app/` | Agent 领域分层 | [agent/app/README.md](agent/app/README.md) |
+| `frontend/src/` | 前端源码分层 | [frontend/src/README.md](frontend/src/README.md) |
+| `scripts/` | 安装后诊断 | [scripts/README.md](scripts/README.md) |
+| `deploy/` | 本地源码打包与离线/在线部署 | [deploy/README.md](deploy/README.md) |
 
-## Screenshot
+`.gitignore` 排除了商业版覆盖目录：`core/xpack`、`core/enterprise`、`agent/xpack`、`agent/enterprise`、`frontend/src/xpack`、`frontend/src/enterprise`。社区版通过 `//go:build !xpack && !enterprise` 与 `import.meta.glob` 走空实现或本地扩展点。
 
-![1Panel UI](https://resource.1panel.pro/img/overview_en_v2.png)
+## 架构原理
 
-## Pro Edition
+三进程、一入口：
 
-1Panel OSS is free forever. 1Panel Pro and Ent adds features built for teams and production workloads:
+1. 浏览器只连 **Core**（开发默认 `http://localhost:9999`，前端 Vite 为 `4004` 并把 `/api/v2` 反代到 Core）。
+2. Core 自己处理 `/api/v2/core/**`（登录、设置、备份账号、API Key、升级、MCP 控制面等）。
+3. 其余 `/api/v2/**` 由 Core 鉴权后，经 Unix Socket `/etc/1panel/agent.sock` 反代到本机 **Agent**；`CurrentNode` / `operateNode` 指向远程节点时走多节点代理（社区版仅 `local`）。
+4. Agent 在 master 上只听 Unix Socket，不对外暴露端口；从节点（商业版）听 TLS + 客户端证书。
+5. 前端生产构建输出到 `core/cmd/server/web/`，由 Core `embed` 进二进制。
 
-| Feature | OSS | Pro | Ent |
-|---------|:---:|:---:|:---:|
-| One-click app installs | ✅ | ✅ | ✅ |
-| AI agents (OpenClaw) | 5 agent | Unlimited | ✅ |
-| WAF & advanced security | Basic | ✅ | ✅ |
-| Website tamper protection | ❌ | ✅ | ✅ |
-| Website uptime monitoring | ❌ | ✅ | ✅ |
-| Multi-node management | ❌ | ✅ | ✅ |
-| Custom logo & theme | ❌ | ✅ | ✅ |
-| KVM Web UI | ❌ | ❌ | ✅ |
-| AI Gateway | ❌ | ❌ | ✅ |
-| Priority support | ❌ | ❌ | ✅ |
+```mermaid
+flowchart LR
+  Browser["Browser / CLI / API Key"] --> Core["1panel-core :9999"]
+  Core -->|"/api/v2/core/**"| CoreAPI["Core API"]
+  Core -->|"other /api/v2/**"| Sock["/etc/1panel/agent.sock"]
+  Sock --> Agent["1panel-agent"]
+  Agent --> Host["Docker / Nginx / DB / FS / AI"]
+  Core --> CoreDB[("core.db task.db")]
+  Agent --> AgentDB[("agent.db monitor.db ...")]
+```
 
-## Community & Support
+后端统一分层（Core 与 Agent 各自独立 Go module，禁止互相 import）：
 
-- **Discord** — [Join the community](https://discord.gg/bUpUqWqdRr) for help, feature requests, and show-and-tell
-- **Docs** — [1panel.pro/docs](https://1panel.pro/docs)
-- **Issues** — [GitHub Issues](https://github.com/1Panel-dev/1Panel/issues) for bug reports
+```text
+router  →  app/api/v2  →  app/service  →  app/repo  →  app/model
+                ↓
+              app/dto
+utils / middleware / init 为横切能力
+```
 
-## Security
+HTTP 约定：业务响应体 `{ code, message, data }`，成功 `code=200`。多数写操作用 POST。分页请求带 `page` / `pageSize`，结果为 `{ total, items }`。
 
-Found a vulnerability? Please read [SECURITY.md](/SECURITY.md) before disclosing.
+更细的时序、数据目录、功能模块表见 [docs/architecture.md](docs/architecture.md)。
 
-## License
+## 技术栈与依赖
 
-Licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).
+| 组件 | 版本 / 关键依赖 |
+|------|-----------------|
+| Go | `go.mod` 声明 **1.27.3**；Core / Agent 各一份 module |
+| Node | 建议 **20+**；Vite 8、Vue 3.5、TypeScript 6、Pinia 3、Element Plus |
+| HTTP | Gin |
+| ORM | GORM + SQLite（`glebarez/sqlite`，无 CGO） |
+| 迁移 | `go-gormigrate/gormigrate/v2`，只追加、不改历史 ID |
+| 配置 | Viper + 内嵌 `conf/app.yaml`；生产从 `1pctl` 读安装参数 |
+| 前端代理 | Vite `server.proxy['/api/v2'] → http://localhost:9999` |
+
+Core 额外：OIDC / SAML / LDAP / WebAuthn、会话、Swagger。  
+Agent 额外：Docker SDK、Compose、lego ACME、MySQL/PostgreSQL/Redis 客户端、Nginx 解析、对象存储 SDK、终端 PTY。
+
+完整依赖以各目录 `go.mod`、`frontend/package.json` 为准。
+
+## 环境要求
+
+- **运行**：Linux（Agent 依赖 Unix Socket、Docker、主机防火墙与包管理）。完整联调建议在 Linux 或 WSL2 上进行。
+- **编译后端**：`CGO_ENABLED=0`，可在 Linux / macOS 上交叉编译 `GOOS=linux`。
+- **仅改前端**：任意系统，Vite 把 API 转到已启动的 Core。
+- 需要：`go`、`make`、`npm`、（Agent VM 能力）`curl`；生产还需 Docker Engine。
+
+## 本地开发启动
+
+开发配置内嵌在：
+
+- Core：`core/cmd/server/conf/app.yaml`（`mode: dev`，端口 `9999`，安装目录 `/opt`，默认账号 `admin` / `admin123`）
+- Agent：`agent/cmd/server/conf/app.yaml`（`mode: dev`，安装目录 `/opt`）
+
+若存在 `/opt/1panel/conf/app.yaml` 且 `mode=dev`，Viper 改读该文件。否则生产环境从 `/usr/local/bin/1pctl` 读取 `BASE_DIR` 等参数。
+
+**顺序：先 Agent，再 Core，最后前端。** Agent 未监听 Socket 时，业务 API 会 502。
+
+```bash
+# 1. Agent（master，Unix Socket）
+cd agent
+go run ./cmd/server
+
+# 2. Core（HTTP :9999，embed 前端或空静态资源）
+cd core
+go run ./cmd/server
+
+# 3. 前端
+cd frontend
+npm install
+npm run dev
+```
+
+浏览器打开 `http://localhost:4004`。登录走 `/api/v2/core/auth/login`。
+
+Core 子命令（Cobra，挂在 `1panel-core` 上，生产由 `1pctl` 包装）：
+
+| 命令 | 作用 |
+|------|------|
+| （无参数） | 启动 HTTP 服务 |
+| `version` | 读 `core.db` 中的 `SystemVersion` |
+| `user-info` / `user` | 查看或重置面板账号 |
+| `listen-ip` | 监听地址 |
+| `reset` / `restore` / `update` / `app` | 重置、恢复、升级、应用相关运维 |
+
+## 编译与产物
+
+根目录 Makefile：
+
+| 目标 | 作用 |
+|------|------|
+| `make build_frontend` | `frontend` 下 `npm install && npm run build:pro`，输出到 `core/cmd/server/web/` |
+| `make build_core_on_linux` | 当前 `GOOS/GOARCH` 编译 `build/1panel-core` |
+| `make build_agent_on_linux` | 先 `agent/utils/vm/helper/prepare.sh` 拉 KVM helper，再编 `build/1panel-agent` |
+| `make build_all` | 前端 + 两个 Linux 二进制 |
+| `make build_on_local` | macOS 上交叉编译 linux/amd64 |
+| `make deploy_package` | 本地源码打包离线安装包到 `build/deploy/`（详见 [deploy/README.md](deploy/README.md)） |
+| `make deploy_package_no_frontend` | 复用已构建前端，仅重编后端并打包 |
+| `make deploy_repo` | 额外生成 `deploy/quick_start.sh` 可用的在线安装目录 |
+| `make deploy_clean` | 删除 `build/deploy` |
+| `make clean_assets` | 清空 `core/cmd/server/web/assets` |
+| `make upx_bin` | UPX 压缩二进制 |
+
+### 本地源码打包与部署
+
+`deploy/` 记录并实现了官方 v2 的离线/在线安装流程，后续可直接从本仓库源码产出安装包：
+
+```bash
+# 构建与打包（Linux / macOS / WSL 的 Bash；默认内嵌 mode=stable，产物在 build/deploy/）
+bash deploy/build.sh --arch amd64
+
+# 离线安装（目标机 root）：解压后执行 /bin/bash install.sh
+# 离线升级：解压新包后执行 /bin/bash upgrade.sh
+
+# 在线安装（使用本地包 / 自建 repo / 官方或镜像源）
+PANEL_PACKAGE_FILE=build/deploy/1panel-v2.6.1-linux-amd64.tar.gz bash deploy/quick_start.sh -y
+```
+
+官方离线安装资料与本地打包实现见 [deploy/docs/offline-install.md](deploy/docs/offline-install.md)，在线安装与升级见 [deploy/docs/online-install.md](deploy/docs/online-install.md)。
+
+手工编译示例：
+
+```bash
+cd frontend && npm install && npm run build:pro
+
+cd ../core
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags '-s -w' -o ../build/1panel-core ./cmd/server
+
+cd ../agent
+bash utils/vm/helper/prepare.sh
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags '-s -w' -o ../build/1panel-agent ./cmd/server
+```
+
+前端脚本（`frontend/package.json`）：
+
+| 脚本 | 作用 |
+|------|------|
+| `npm run dev` | Vite 开发服，端口见 `.env` 的 `VITE_PORT`（默认 4004） |
+| `npm run build:pro` | 生产构建 |
+| `npm run build:dev` / `build:test` | 开发 / 带类型检查的测试构建 |
+| `npm run type-check` | `vue-tsc --noEmit` |
+| `npm run lint:eslint` / `lint:prettier` | 前端静态检查与格式化 |
+
+Go 检查：
+
+```bash
+cd core  && go test ./...
+cd agent && go test ./...
+gofmt -w <changed.go>
+```
+
+Agent 现有单测集中在应用商店、Nginx、网站、Docker 端口等包；Core 测试很少。改 API 注释后需重生 Swagger（见 [docs/TRANSLATION.md](docs/TRANSLATION.md)），不要手改 `core/cmd/server/docs/swagger.json`。
+
+## 运行时目录
+
+默认安装根 `/opt`，数据根 `/opt/1panel`：
+
+| 路径 | 内容 |
+|------|------|
+| `/opt/1panel/db/core.db` | Core 设置、日志、API Key、MCP |
+| `/opt/1panel/db/agent.db` | 网站、应用、数据库元数据等 |
+| `/opt/1panel/db/task.db` | 异步任务 |
+| `/opt/1panel/db/monitor.db` / `gpu_monitor.db` / `alert.db` | 监控与告警 |
+| `/opt/1panel/log/` | 进程日志与任务日志 |
+| `/opt/1panel/apps/` | 已安装应用 |
+| `/opt/1panel/resource/` | 应用商店资源 |
+| `/opt/1panel/conf/app.yaml` | 可选外部配置 |
+| `/etc/1panel/agent.sock` | Core ↔ 本机 Agent |
+| `/usr/local/bin/1pctl` | 生产安装参数与运维入口 |
+
+## 二次开发入口
+
+新增一条业务能力，按模块边界改，不要跨 Go module 引用：
+
+1. **面板级**（登录、设置、API Key、升级、面板备份）→ `core/`
+2. **主机运维**（容器、网站、库、文件、AI、监控）→ `agent/`
+3. **UI** → `frontend/src/views` + `frontend/src/api/modules` + `frontend/src/routers/modules`
+
+Agent API 路径不要加 `/core` 前缀，否则 Core 不会反代。Core API 必须挂在 `/api/v2/core` 下。
+
+推荐阅读顺序：
+
+1. [docs/architecture.md](docs/architecture.md)
+2. [AGENTS.md](AGENTS.md)（SDD 流程与全局约束）
+3. 目标模块的 `README.md` / `AGENTS.md`
+4. [docs/adr/i18n/0001-i18n-zh-en-only.md](docs/adr/i18n/0001-i18n-zh-en-only.md)（语言只保留 zh/en）
+5. [docs/TRANSLATION.md](docs/TRANSLATION.md)（改文案时）
+
+## 相关文件
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — 上游贡献约定
+- [SECURITY.md](SECURITY.md) — 漏洞披露
+- [docs/README.zh-Hans.md](docs/README.zh-Hans.md) — 上游产品介绍（中文）
+- [LICENSE](LICENSE) — GPL-3.0

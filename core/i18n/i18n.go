@@ -19,18 +19,16 @@ import (
 const defaultLang = "en"
 
 var langFiles = map[string]string{
-	"zh":      "lang/zh.yaml",
-	"en":      "lang/en.yaml",
-	"zh-Hant": "lang/zh-Hant.yaml",
-	"pt-BR":   "lang/pt-BR.yaml",
-	"ja":      "lang/ja.yaml",
-	"ru":      "lang/ru.yaml",
-	"ms":      "lang/ms.yaml",
-	"ko":      "lang/ko.yaml",
-	"tr":      "lang/tr.yaml",
-	"es-ES":   "lang/es-ES.yaml",
-	"fa":      "lang/fa.yaml",
-	"lo":      "lang/lo.yaml",
+	"zh": "lang/zh.yaml",
+	"en": "lang/en.yaml",
+}
+
+// NormalizeLanguage maps unsupported or legacy locale values to the supported set.
+func NormalizeLanguage(lang string) string {
+	if strings.TrimSpace(lang) == "zh" {
+		return "zh"
+	}
+	return defaultLang
 }
 
 func GetMsgWithMap(key string, maps map[string]interface{}) string {
@@ -136,7 +134,7 @@ func UseI18n() gin.HandlerFunc {
 		if lang == "" {
 			lang = GetLanguage()
 		}
-		global.I18n = i18n.NewLocalizer(bundle, lang)
+		global.I18n = i18n.NewLocalizer(bundle, lang, defaultLang)
 	}
 }
 
@@ -144,13 +142,10 @@ func Init() {
 	if bundle == nil {
 		initBundle()
 	}
-	dbLang := getLanguageFromDBInternal()
-	if dbLang == "" {
-		dbLang = defaultLang
-	}
+	dbLang := NormalizeLanguage(getLanguageFromDBInternal())
 	SetCachedDBLanguage(dbLang)
 
-	global.I18n = i18n.NewLocalizer(bundle, dbLang)
+	global.I18n = i18n.NewLocalizer(bundle, dbLang, defaultLang)
 }
 
 func UseI18nForCmd(lang string) {
@@ -165,7 +160,7 @@ func UseI18nForCmd(lang string) {
 			lang = langFrom1pctl
 		}
 	}
-	global.I18nForCmd = i18n.NewLocalizer(bundle, lang)
+	global.I18nForCmd = i18n.NewLocalizer(bundle, NormalizeLanguage(lang), defaultLang)
 }
 
 func GetMsgByKeyForCmd(key string) string {
@@ -232,10 +227,7 @@ func GetLanguage() string {
 }
 
 func SetCachedDBLanguage(lang string) {
-	if lang == "" {
-		lang = defaultLang
-	}
-	cachedDBLang.Store(lang)
+	cachedDBLang.Store(NormalizeLanguage(lang))
 }
 
 func initBundle() {

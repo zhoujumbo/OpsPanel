@@ -145,6 +145,7 @@ func (u *SettingService) GetSettingInfo() (*dto.SettingInfo, error) {
 	} else {
 		info.ProxyPasswd, _ = encrypt.StringDecrypt(info.ProxyPasswd)
 	}
+	info.Language = i18n.NormalizeLanguage(info.Language)
 
 	return &info, err
 }
@@ -180,6 +181,7 @@ func (u *SettingService) GetSettingBaseInfo() (*dto.SettingBaseInfo, error) {
 	}
 
 	info.ProxyEnabled = info.ProxyType == "http" || info.ProxyType == "https" || info.ProxyType == "socks5"
+	info.Language = i18n.NormalizeLanguage(info.Language)
 
 	return &info, err
 }
@@ -252,6 +254,9 @@ func (u *SettingService) Update(c *gin.Context, key, value string) error {
 		}
 		data, _ := json.Marshal(config)
 		return settingRepo.UpdateOrCreate(key, string(data))
+	}
+	if key == "Language" {
+		value = i18n.NormalizeLanguage(value)
 	}
 	oldVal, err := settingRepo.Get(repo.WithByKey(key))
 	if err != nil {

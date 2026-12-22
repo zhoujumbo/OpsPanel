@@ -6,6 +6,8 @@
 *.dylib
 build/1panel-agent
 build/1panel-core
+build/deploy/
+build/cache/
 
 # Mac
 .DS_Store
@@ -74,7 +76,6 @@ agent/.golangci.yml
 .opencode
 openspec
 CLAUDE.md
-AGENTS.md
 opencode.json
 superpowers
 .worktrees/

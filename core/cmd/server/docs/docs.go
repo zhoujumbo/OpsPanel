@@ -42363,37 +42363,7 @@ const docTemplate = `{
 				"en": {
 					"type": "string"
 				},
-				"es-es": {
-					"type": "string"
-				},
-				"fa": {
-					"type": "string"
-				},
-				"ja": {
-					"type": "string"
-				},
-				"ko": {
-					"type": "string"
-				},
-				"lo": {
-					"type": "string"
-				},
-				"ms": {
-					"type": "string"
-				},
-				"pt-br": {
-					"type": "string"
-				},
-				"ru": {
-					"type": "string"
-				},
-				"tr": {
-					"type": "string"
-				},
 				"zh": {
-					"type": "string"
-				},
-				"zh-hant": {
 					"type": "string"
 				}
 			},
@@ -42424,17 +42394,7 @@ const docTemplate = `{
 				"language": {
 					"enum": [
 						"zh",
-						"en",
-						"zh-Hant",
-						"ko",
-						"ja",
-						"ru",
-						"ms",
-						"pt-BR",
-						"tr",
-						"es-ES",
-						"fa",
-						"lo"
+						"en"
 					],
 					"type": "string"
 				},

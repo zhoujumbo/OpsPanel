@@ -136,30 +136,8 @@ func RunFileAISearchLLM(ctx context.Context, cfg terminalai.GeneratorConfig, cli
 
 func normalizeFileAISearchLanguage(lang string) string {
 	lang = strings.TrimSpace(strings.ToLower(lang))
-	switch {
-	case lang == "", lang == "*":
-		return "English"
-	case strings.HasPrefix(lang, "zh-hant"), strings.HasPrefix(lang, "zh-tw"), strings.HasPrefix(lang, "zh-hk"):
-		return "Traditional Chinese"
-	case strings.HasPrefix(lang, "zh"):
+	if strings.HasPrefix(lang, "zh") {
 		return "Simplified Chinese"
-	case strings.HasPrefix(lang, "en"):
-		return "English"
-	case strings.HasPrefix(lang, "ja"):
-		return "Japanese"
-	case strings.HasPrefix(lang, "ko"):
-		return "Korean"
-	case strings.HasPrefix(lang, "ru"):
-		return "Russian"
-	case strings.HasPrefix(lang, "ms"):
-		return "Malay"
-	case strings.HasPrefix(lang, "tr"):
-		return "Turkish"
-	case strings.HasPrefix(lang, "pt-br"):
-		return "Brazilian Portuguese"
-	case strings.HasPrefix(lang, "es"):
-		return "Spanish"
-	default:
-		return lang
 	}
+	return "English"
 }

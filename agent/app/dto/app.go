@@ -125,18 +125,8 @@ type Tag struct {
 }
 
 type Locale struct {
-	En     string `json:"en"`
-	Ja     string `json:"ja"`
-	Ms     string `json:"ms"`
-	PtBr   string `json:"pt-br" yaml:"pt-br"`
-	Ru     string `json:"ru"`
-	ZhHant string `json:"zh-hant" yaml:"zh-hant"`
-	Zh     string `json:"zh"`
-	Ko     string `json:"ko"`
-	Tr     string `json:"tr"`
-	Es     string `json:"es-es" yaml:"es-es"`
-	Fa     string `json:"fa"`
-	Lo     string `json:"lo"`
+	En string `json:"en"`
+	Zh string `json:"zh"`
 }
 
 type AppForm struct {

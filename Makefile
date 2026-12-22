@@ -17,6 +17,8 @@ AGENT_PATH=$(BASE_PATH)/agent
 AGENT_MAIN=$(AGENT_PATH)/cmd/server/main.go
 AGENT_NAME=1panel-agent
 
+DEPLOY_ARCH ?= amd64
+DEPLOY_VERSION ?= $(shell cat $(BASE_PATH)/deploy/VERSION 2>/dev/null)
 
 clean_assets:
 	rm -rf $(ASSERT_PATH)
@@ -50,3 +52,18 @@ build_agent_on_darwin: prepare_vm_helper
 build_all: build_frontend build_core_on_linux build_agent_on_linux
 
 build_on_local: clean_assets build_frontend build_core_on_darwin build_agent_on_darwin
+
+# 本地源码打包为离线安装包：build/deploy/1panel-<version>-linux-<arch>.tar.gz
+deploy_package:
+	PANEL_VERSION=$(DEPLOY_VERSION) PANEL_ARCH=$(DEPLOY_ARCH) bash $(BASE_PATH)/deploy/build.sh
+
+# 复用已构建的前端静态资源（core/cmd/server/web），只重编后端并打包
+deploy_package_no_frontend:
+	PANEL_VERSION=$(DEPLOY_VERSION) PANEL_ARCH=$(DEPLOY_ARCH) SKIP_FRONTEND=1 bash $(BASE_PATH)/deploy/build.sh
+
+# 同时生成可供 deploy/quick_start.sh 使用的在线安装目录 build/deploy/repo
+deploy_repo:
+	PANEL_VERSION=$(DEPLOY_VERSION) PANEL_ARCH=$(DEPLOY_ARCH) PUBLISH_REPO=true bash $(BASE_PATH)/deploy/build.sh
+
+deploy_clean:
+	rm -rf $(BUILD_PATH)/deploy

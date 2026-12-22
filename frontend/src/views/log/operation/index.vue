@@ -114,10 +114,10 @@
                     </el-table-column>
                     <el-table-column :label="$t('commons.table.operate')" min-width="150px" prop="detailZH">
                         <template #default="{ row }">
-                            <span v-if="language === 'zh' || language === 'zh-Hant'">
+                            <span v-if="language === 'zh'">
                                 {{ row.detailZH }}
                             </span>
-                            <span v-if="language === 'en'">{{ row.detailEN }}</span>
+                            <span v-else>{{ row.detailEN }}</span>
                         </template>
                     </el-table-column>
                     <el-table-column v-if="isXpackOrEE" :label="$t('xpack.node.node')" prop="node">

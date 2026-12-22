@@ -1,34 +1,23 @@
 import i18n from '@/lang';
 
 export function getLanguage() {
-    return localStorage.getItem('lang') || 'zh';
-}
-
-function normalizeAppLocaleKey(language: string) {
-    const localeMap: Record<string, string> = {
-        tw: 'zh-hant',
-        'zh-Hant': 'zh-hant',
-        'pt-BR': 'pt-br',
-        'es-ES': 'es-es',
-    };
-    return localeMap[language] || language.toLowerCase();
+    const stored = localStorage.getItem('lang');
+    return stored === 'zh' || stored === 'en' ? stored : 'en';
 }
 
 export function getLabel(row: any) {
-    const language = localStorage.getItem('lang') || 'zh';
-    const lang = normalizeAppLocaleKey(language);
+    const lang = getLanguage();
     if (row.label && typeof row.label[lang] === 'string' && row.label[lang] !== '') {
         return row.label[lang];
     }
-    if (language == 'zh' || language == 'tw') {
+    if (lang === 'zh') {
         return row.labelZh;
     }
     return row.labelEn;
 }
 
 export function getDescription(row: any) {
-    const language = localStorage.getItem('lang') || 'zh';
-    const lang = normalizeAppLocaleKey(language);
+    const lang = getLanguage();
     if (row.description && typeof row.description[lang] === 'string' && row.description[lang] !== '') {
         return row.description[lang];
     }

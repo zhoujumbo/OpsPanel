@@ -14,18 +14,15 @@ import (
 )
 
 var langFiles = map[string]string{
-	"zh":      "lang/zh.yaml",
-	"en":      "lang/en.yaml",
-	"zh-Hant": "lang/zh-Hant.yaml",
-	"pt-BR":   "lang/pt-BR.yaml",
-	"ja":      "lang/ja.yaml",
-	"ru":      "lang/ru.yaml",
-	"ms":      "lang/ms.yaml",
-	"ko":      "lang/ko.yaml",
-	"lo":      "lang/lo.yaml",
-	"tr":      "lang/tr.yaml",
-	"es-ES":   "lang/es-ES.yaml",
-	"fa":   "lang/fa.yaml",
+	"zh": "lang/zh.yaml",
+	"en": "lang/en.yaml",
+}
+
+func normalizeLanguage(lang string) string {
+	if strings.TrimSpace(lang) == "zh" {
+		return "zh"
+	}
+	return "en"
 }
 
 func GetMsgWithMap(key string, maps map[string]interface{}) string {
@@ -140,7 +137,7 @@ func UseI18n() gin.HandlerFunc {
 		if lang == "" {
 			lang = GetLanguageFromDB()
 		}
-		global.I18n = i18n.NewLocalizer(bundle, lang)
+		global.I18n = i18n.NewLocalizer(bundle, lang, "en")
 	}
 }
 
@@ -159,7 +156,7 @@ func Init() {
 		panic("[i18n] failed to init language files, See log above for details")
 	}
 	lang := GetLanguageFromDB()
-	global.I18n = i18n.NewLocalizer(bundle, lang)
+	global.I18n = i18n.NewLocalizer(bundle, lang, "en")
 }
 
 func newLocalizer(lang string) *i18n.Localizer {
@@ -170,7 +167,7 @@ func newLocalizer(lang string) *i18n.Localizer {
 		}
 		lang = GetLanguageFromDB()
 	}
-	return i18n.NewLocalizer(bundle, lang)
+	return i18n.NewLocalizer(bundle, lang, "en")
 }
 
 func GetLanguageFromDB() string {
@@ -178,8 +175,5 @@ func GetLanguageFromDB() string {
 		return "en"
 	}
 	lang, _ := repo.NewISettingRepo().GetValueByKey("Language")
-	if lang == "" {
-		return "en"
-	}
-	return lang
+	return normalizeLanguage(lang)
 }
